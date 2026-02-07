@@ -1,0 +1,14 @@
+# Security and cost controls (load from env in production).
+# API keys: never in this file; use OPENAI_API_KEY, ANTHROPIC_API_KEY, etc. from env/secrets manager.
+# Budget and rate caps: enforce in model client and orchestrator.
+
+api:
+  # Budget caps (per run or per day) - read from env in code
+  max_openai_calls_per_run: 1000
+  max_anthropic_calls_per_run: 500
+  max_google_calls_per_run: 500
+
+rate:
+  requests_per_minute: 60
+
+# Document: set OPENAI_API_KEY, FORMAL_PROOF_ENDPOINT, LEANDOJO_INDEX in .env or secrets manager.

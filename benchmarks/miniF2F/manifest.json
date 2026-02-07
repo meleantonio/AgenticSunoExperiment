@@ -1,0 +1,25 @@
+{
+  "benchmark": "miniF2F",
+  "description": "Curated subset of miniF2F-style problems for verification harness (Phase 0). All theorems live in lean/benchmarks/MiniF2FSubset.lean.",
+  "version": "0.1.0",
+  "problems": [
+    {
+      "id": "subset_trivial_1",
+      "statement": "True",
+      "lean_module": "Benchmarks.MiniF2FSubset",
+      "lean_theorem": "trivial_1"
+    },
+    {
+      "id": "subset_trivial_2",
+      "statement": "1 + 1 = 2",
+      "lean_module": "Benchmarks.MiniF2FSubset",
+      "lean_theorem": "one_add_one"
+    },
+    {
+      "id": "subset_trivial_3",
+      "statement": "0 ≤ 1",
+      "lean_module": "Benchmarks.MiniF2FSubset",
+      "lean_theorem": "zero_le_one"
+    }
+  ]
+}

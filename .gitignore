@@ -1,0 +1,40 @@
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.eggs/
+dist/
+build/
+.uv/
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+
+# IDE and editors
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local dev / tooling (not for Vercel or CI)
+fake_home/
+.elan/
+
+# Lean: dependencies fetched by `lake update` (do not commit nested repos)
+lean/.lake/
+
+# Logs
+*.log

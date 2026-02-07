@@ -1,0 +1,8 @@
+{
+  "description": "Problem IDs that must still pass after library or model changes (regression suite).",
+  "problem_ids": [
+    "subset_trivial_1",
+    "subset_trivial_2",
+    "subset_trivial_3"
+  ]
+}

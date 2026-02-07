@@ -1,0 +1,17 @@
+# Ablation configs: model choice, retrieval, search depth, timeout.
+# Run with different overrides for reproducible experiments.
+# Example: pass config override in harness or use Hydra multirun.
+
+defaults:
+  - harness
+
+ablations:
+  model:
+    deepseek: { formal_proof_model: "deepseek-prover", reasoning_model: "gpt-4o-mini" }
+    goedel: { formal_proof_model: "goedel-prover", reasoning_model: "gpt-4o-mini" }
+  retrieval:
+    on: { retrieval_top_k: 10, retrieval_enabled: true }
+    off: { retrieval_top_k: 0, retrieval_enabled: false }
+  search:
+    shallow: { max_depth: 5, timeout_seconds: 30 }
+    deep: { max_depth: 20, timeout_seconds: 120 }

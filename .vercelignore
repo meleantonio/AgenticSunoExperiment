@@ -1,0 +1,14 @@
+# Keep deploy under 250MB and fast: exclude Lean tree and heavy assets
+lean/
+.elan/
+fake_home/
+docker/
+frontier_attempts/
+benchmarks/
+*.pyc
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.uv/

@@ -1,0 +1,19 @@
+# Harness defaults: verification and proof search
+# Override via env or Hydra for reproducible runs
+
+harness:
+  verification:
+    timeout_seconds: 300
+    lean_workdir: "lean"
+
+  proof_search:
+    max_depth: 20
+    timeout_seconds: 60
+    pass_at_k: 1
+
+  seeds:
+    default: 42
+
+  retrieval:
+    top_k: 10
+    enabled: true

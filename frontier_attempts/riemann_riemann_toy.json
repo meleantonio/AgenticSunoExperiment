@@ -1,0 +1,11 @@
+{
+  "problem_id": "riemann_toy",
+  "statement": "riemann_toy: \u03b6(0) = -1/2",
+  "success": true,
+  "tactic_script_preview": "theorem riemann_toy : riemannZeta 0 = -1/2 := riemannZeta_zero",
+  "lean_result": {
+    "success": true,
+    "return_code": 0,
+    "duration_seconds": 8.41
+  }
+}

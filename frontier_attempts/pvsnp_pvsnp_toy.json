@@ -1,0 +1,11 @@
+{
+  "problem_id": "pvsnp_toy",
+  "statement": "pvsnp_toy: if P=NP then 0=0 (proof-search target)",
+  "success": false,
+  "tactic_script_preview": "theorem pvsnp_toy : P_equals_NP \u2192 0 = (0 : \u2115) := fun _ => rfl",
+  "lean_result": {
+    "success": false,
+    "return_code": 1,
+    "duration_seconds": 4.31
+  }
+}

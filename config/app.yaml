@@ -1,0 +1,11 @@
+# Application defaults (Hydra-friendly; can override via env or CLI)
+app:
+  name: frontier-conjecture
+  env: development
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+
+logging:
+  level: INFO

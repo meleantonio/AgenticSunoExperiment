@@ -1,0 +1,17 @@
+{
+  "benchmark": "frontier",
+  "description": "Formalized frontier conjectures (Collatz, Goldbach, Riemann, P vs NP) for proof search and Pass@k.",
+  "version": "0.1.0",
+  "problems": [
+    {"id": "collatz_small", "statement": "collatz_small: for n ≤ 4, iterating collatz_step reaches 1", "lean_module": "Frontier.Collatz", "lean_theorem": "collatz_small"},
+    {"id": "collatz_small_extended", "statement": "collatz_small_extended: for n ≤ 10, iterating collatz_step reaches 1", "lean_module": "Frontier.Collatz", "lean_theorem": "collatz_small_extended"},
+    {"id": "collatz_powers_of_two", "statement": "collatz_powers_of_two: all powers of 2 reach 1 under Collatz", "lean_module": "Frontier.Collatz", "lean_theorem": "collatz_powers_of_two"},
+    {"id": "collatz_trivial", "statement": "collatz_trivial: Collatz conjecture implies 1 reaches 1", "lean_module": "Frontier.Collatz", "lean_theorem": "collatz_trivial"},
+    {"id": "collatz_conjecture", "statement": "Collatz conjecture: ∀ n ≥ 1, sequence eventually reaches 1 (OPEN)", "lean_module": "Frontier.Collatz", "lean_theorem": "collatz_conjecture"},
+    {"id": "goldbach_toy", "statement": "goldbach_toy: 4 is the sum of two primes", "lean_module": "Frontier.Goldbach", "lean_theorem": "goldbach_toy"},
+    {"id": "riemann_toy", "statement": "riemann_toy: ζ(0) = -1/2", "lean_module": "Frontier.Riemann", "lean_theorem": "riemann_toy"},
+    {"id": "riemann_hypothesis", "statement": "Riemann Hypothesis: all non-trivial zeros of ζ(s) have Re(s) = 1/2", "lean_module": "Frontier.Riemann", "lean_theorem": "riemann_hypothesis"},
+    {"id": "pvsnp_toy", "statement": "pvsnp_toy: if P=NP then 0=0 (proof-search target)", "lean_module": "Frontier.PvsNP", "lean_theorem": "pvsnp_toy"},
+    {"id": "p_equals_np", "statement": "P = NP: polynomial-time decidable = verifiable (OPEN)", "lean_module": "Frontier.PvsNP", "lean_theorem": "P_equals_NP"}
+  ]
+}

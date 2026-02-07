@@ -1,0 +1,11 @@
+{
+  "problem_id": "p_equals_np",
+  "statement": "P = NP: polynomial-time decidable = verifiable (OPEN)",
+  "success": false,
+  "tactic_script_preview": "theorem p_equals_np_open : P_equals_NP := sorry",
+  "lean_result": {
+    "success": false,
+    "return_code": 1,
+    "duration_seconds": 1.25
+  }
+}
