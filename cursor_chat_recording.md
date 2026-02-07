@@ -605,3 +605,41 @@ README was updated to better reflect the project and improve navigation:
 
 - `README.md` — Repository note, project structure table, development section, security wording.
 - `cursor_chat_recording.md` — This session summary.
+
+---
+
+## Session: Setup the repo for GitHub
+
+**Date:** 2025-02-07
+
+### User request
+
+> setup the repo for github
+
+### Summary of response
+
+The repository was prepared for GitHub: git initialized, root `.gitignore` added, and Lean Lake packages excluded so the repo does not contain embedded git repositories.
+
+1. **Root `.gitignore`** — Added at project root with:
+   - Python: `.venv/`, `__pycache__/`, `.pytest_cache/`, `.ruff_cache/`, `*.egg-info/`, `.uv/`, etc.
+   - Environment: `.env`, `.env.local`
+   - IDE/OS: `.idea/`, `.vscode/`, `.DS_Store`
+   - Local dev: `fake_home/`, `.elan/`
+   - Lean: `lean/.lake/` (dependencies are fetched by `lake update` in CI and locally; avoids committing nested git repos from Lake packages).
+
+2. **Git** — Initialized with `git init` (default branch `main`). Staged all files; removed `lean/.lake/packages/*` from the index (they are nested repos). Initial commit created with a conventional message.
+
+3. **Next steps for you** — To push to GitHub:
+   - Create a new repository on GitHub (e.g. `antoniomele/AgenticSunoExperiment`).
+   - Add the remote and push:
+     ```bash
+     git remote add origin https://github.com/antoniomele/AgenticSunoExperiment.git
+     git push -u origin main
+     ```
+   - CI (`.github/workflows/ci.yml`) will run on push: Ruff, pytest, and Lean `lake build` (after `lake update`).
+
+### Artifacts created/updated
+
+- `.gitignore` — Root ignore rules for Python, Lean `.lake/`, env, IDE, and local tooling.
+- Git repository — Initialized; first commit with project files (excluding `lean/.lake/`).
+- `cursor_chat_recording.md` — This session summary.
