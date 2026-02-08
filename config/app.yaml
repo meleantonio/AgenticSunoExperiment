@@ -9,3 +9,9 @@ server:
 
 logging:
   level: INFO
+
+# Optional second prover (Isabelle, Coq) for cross-verification; not implemented in v1.
+# When set, the app may route selected goals to this prover (stub returns "not_implemented").
+prover:
+  primary: lean4
+  secondary: null  # set to "isabelle" or "coq" when integration is added

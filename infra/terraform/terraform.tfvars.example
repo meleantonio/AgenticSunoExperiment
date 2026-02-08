@@ -1,0 +1,15 @@
+# Copy to terraform.tfvars and set values.
+# Required for deploy: aws_region, and ensure ECR image is pushed with app_image_tag.
+
+aws_region   = "us-east-1"
+app_name     = "frontier-conjecture"
+environment  = "staging"
+app_image_tag = "latest"
+
+# Optional
+# cpu          = 512
+# memory_mb    = 1024
+# desired_count = 1
+# ecr_repository_name = "frontier-conjecture"
+# enable_ecr_lifecycle = true
+# ecr_keep_count      = 10

@@ -1,8 +1,11 @@
 {
   "benchmark": "frontier",
-  "description": "Formalized frontier conjectures (Collatz, Goldbach, Riemann, P vs NP) for proof search and Pass@k.",
+  "description": "Formalized frontier conjectures (Arrow, Collatz, Goldbach, Riemann, P vs NP) for proof search and Pass@k.",
   "version": "0.1.0",
   "problems": [
+    {"id": "arrow_toy", "statement": "arrow_toy: Arrow's impossibility implies True", "lean_module": "Frontier.Arrow", "lean_theorem": "arrow_toy"},
+    {"id": "arrow_toy_eq", "statement": "arrow_toy_eq: Arrow's impossibility implies 0 = 0", "lean_module": "Frontier.Arrow", "lean_theorem": "arrow_toy_eq"},
+    {"id": "arrow_impossibility", "statement": "Arrow's impossibility: no SWF satisfies universal domain, Pareto, IIA, and non-dictatorship", "lean_module": "Frontier.Arrow", "lean_theorem": "arrow_impossibility"},
     {"id": "collatz_small", "statement": "collatz_small: for n ≤ 4, iterating collatz_step reaches 1", "lean_module": "Frontier.Collatz", "lean_theorem": "collatz_small"},
     {"id": "collatz_small_extended", "statement": "collatz_small_extended: for n ≤ 10, iterating collatz_step reaches 1", "lean_module": "Frontier.Collatz", "lean_theorem": "collatz_small_extended"},
     {"id": "collatz_powers_of_two", "statement": "collatz_powers_of_two: all powers of 2 reach 1 under Collatz", "lean_module": "Frontier.Collatz", "lean_theorem": "collatz_powers_of_two"},

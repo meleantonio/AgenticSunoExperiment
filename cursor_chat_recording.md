@@ -643,3 +643,152 @@ The repository was prepared for GitHub: git initialized, root `.gitignore` added
 - `.gitignore` — Root ignore rules for Python, Lean `.lake/`, env, IDE, and local tooling.
 - Git repository — Initialized; first commit with project files (excluding `lean/.lake/`).
 - `cursor_chat_recording.md` — This session summary.
+
+---
+
+## Session: Add Arrow's impossibility theorem to frontier examples
+
+**Date:** 2025-02-07
+
+### User request
+
+> Add Arrow's impossibility theorem to the examples
+
+### Summary of response
+
+Arrow's impossibility theorem was added as a new frontier example alongside Collatz, Goldbach, Riemann, P vs NP, and Pythagoras.
+
+1. **`lean/frontier/Arrow.lean`** — New frontier file containing:
+   - Module doc describing the theorem: no social welfare function (for ≥3 alternatives and finitely many voters) can satisfy universal domain, Pareto efficiency, IIA, and non-dictatorship.
+   - `axiom arrow_impossibility : Prop` as the formalization target.
+   - Toy lemmas `arrow_toy` and `arrow_toy_eq` for proof-search and the verification harness.
+   - References to Arrow (1950), Geanakoplos, and lean-social-choice.
+
+2. **`lean/FrontierConjecture.lean`** — Added `import frontier.Arrow` (alphabetically).
+
+3. **`benchmarks/frontier/manifest.json`** — Description updated to include Arrow; three new problems: `arrow_toy`, `arrow_toy_eq`, `arrow_impossibility`.
+
+4. **Verification** — `lake build` in `lean/` completes successfully.
+
+### Artifacts created/updated
+
+- `lean/frontier/Arrow.lean` — New frontier example for Arrow's impossibility theorem.
+- `lean/FrontierConjecture.lean` — Import for `frontier.Arrow`.
+- `benchmarks/frontier/manifest.json` — Arrow problems and updated description.
+- `cursor_chat_recording.md` — This session summary.
+
+---
+
+## Session: Refactor app for deployment in AWS
+
+**Date:** 2025-02-08
+
+### User request
+
+> Refactor the app created here to deployment in AWS
+
+### Summary of response
+
+The app was refactored for deployment on AWS using ECS Fargate, an Application Load Balancer, and ECR. Terraform defines the infrastructure; GitHub Actions can build, push, and deploy.
+
+1. **Docker**
+   - **`docker/python.Dockerfile`** — Multi-stage: `dev` (default for docker-compose, with reload) and `prod` (non-root user, HEALTHCHECK, no reload). Production build: `docker build -f docker/python.Dockerfile --target prod -t ...`.
+   - **`docker-compose.yml`** — App service build target set to `dev` so local `docker compose up --build` is unchanged.
+
+2. **Terraform (`infra/terraform/`)**
+   - **main.tf** — AWS provider, optional S3 backend, shared tags.
+   - **variables.tf** — Region, app name, environment, ECR name, image tag, Fargate CPU/memory, desired count, ECR lifecycle.
+   - **ecr.tf** — ECR repository and optional lifecycle policy to retain last N images.
+   - **ecs.tf** — VPC, public subnets, ECS cluster, Fargate task definition (with health check and CloudWatch logs), ALB, target group, security groups, ECS service. Task uses the image from ECR; env and secrets can be extended via SSM.
+   - **outputs.tf** — `ecr_repository_url`, `app_url`, `alb_dns_name`, `ecs_cluster_name`, `ecs_service_name`.
+   - **terraform.tfvars.example** — Example variables; copy to `terraform.tfvars`.
+   - **.gitignore** — Ignores `.terraform/`, state files, `terraform.tfvars`.
+
+3. **CI/CD**
+   - **`.github/workflows/deploy-aws.yml`** — On push to `main` (or manual): configure AWS (OIDC or access keys), login to ECR, build image with `--target prod`, push with `sha-<short_sha>` and `latest`, then `aws ecs update-service --force-new-deployment`. Requires repo secrets (`AWS_ROLE_ARN` for OIDC or `AWS_ACCESS_KEY_ID`/`AWS_SECRET_ACCESS_KEY`) and env vars for ECS cluster/service/ECR name.
+
+4. **Documentation**
+   - **`docs/AWS_DEPLOYMENT.md`** — Prerequisites, one-time Terraform and image push, GitHub Actions setup, environment variables and secrets (SSM/Secrets Manager), updating deployment, cost/operations, optional HTTPS, and local vs production Docker usage.
+
+### Artifacts created/updated
+
+- `docker/python.Dockerfile` — Multi-stage with `dev` and `prod` targets; prod: non-root user, HEALTHCHECK.
+- `docker-compose.yml` — Build target `dev` for app service.
+- `infra/terraform/main.tf` — Provider and locals.
+- `infra/terraform/variables.tf` — Input variables.
+- `infra/terraform/ecr.tf` — ECR repo and lifecycle.
+- `infra/terraform/ecs.tf` — VPC, ECS cluster, task definition, ALB, target group, security groups, ECS service, CloudWatch log group.
+- `infra/terraform/outputs.tf` — ECR URL, ALB URL, ECS names, app_url.
+- `infra/terraform/terraform.tfvars.example` — Example tfvars.
+- `infra/terraform/.gitignore` — Terraform ignores.
+- `.github/workflows/deploy-aws.yml` — Build, push to ECR, deploy to ECS.
+- `docs/AWS_DEPLOYMENT.md` — Full AWS deployment guide.
+- `cursor_chat_recording.md` — This session summary.
+
+---
+
+## Session: Implement ambitious roadmap (Tiers 1–5)
+
+**Date:** 2025-02-08
+
+### User request
+
+> Implement the plan as specified (ambitious roadmap). Do NOT edit the plan file. Mark todos in progress and complete; don't stop until all are done.
+
+### Summary of response
+
+The full ambitious roadmap was implemented across five tiers:
+
+**Tier 1 — UX and reliability**
+- Diagnostics extended with `mathlib_built`, `docker_suggestion`; `check_lean_available()` and `GET /api/diagnostics` return them.
+- Demo API returns `next_steps` on error; landing shows “What went wrong” and next steps (Try Docker, Check logs).
+- Added “What’s the Riemann Hypothesis?” explainer (messages + landing details).
+- `DiagnosticsResponse` and status controller expose full diagnostics; test added for `GET /api/diagnostics`.
+
+**Tier 2 — Research depth**
+- **Prover adapters:** `DeepSeekProverClient` and `GoedelProverClient` in `proof_client.py`; `get_proof_client_for_model(formal_proof_model)` wires config/env.
+- **Retrieval:** `retrieval.py` tries LeanDojo when `LEANDOJO_INDEX` is set (`_retrieve_via_lean_dojo`).
+- **Benchmarks:** Manifests for ProofNet, PutnamBench, ProverBench under `benchmarks/`; `harness.py` has `BENCHMARK_NAMES`, `get_manifest_path`, `load_benchmark_manifest`.
+- **Expert iteration:** `scripts/export_proof_artifacts.py` exports (goal, proof_script, success) to JSONL; `docs/EXPERT_ITERATION.md` updated.
+
+**Tier 3 — Scale**
+- **Proof worker contract:** `POST /api/proof/prove` with `ProveRequest`/`ProveResponse` (tactic_script + lean_result).
+- **Job queue:** `POST /api/jobs` enqueue, `GET /api/jobs/{job_id}` poll; in-memory store and background thread runner in `controllers/jobs.py`.
+- **Artifact storage:** `services/artifact_storage.py` with `store_proof_attempt`, `store_benchmark_run`, `generate_run_id`, `get_artifact_root()` (env `ARTIFACT_DIR`).
+- **GPU/docs:** SPECS §3.1 (minimal GPU, parallelism), §3.3 (artifact keying); `docs/AWS_DEPLOYMENT.md` (GPU and proof workers).
+
+**Tier 4 — Ecosystem**
+- Config `prover.primary` / `prover.secondary` in `config/app.yaml`.
+- `services/symbolic.py`: `run_sympy_check`, `suggest_counterexample_candidate` (SymPy optional).
+- **Public API v1:** `controllers/api_v1.py` with `GET/POST` under `/api/v1` (proof, jobs), optional API key via `FRONTIER_API_KEY`/`API_KEY` and `X-API-Key` header.
+- **Lemma/curriculum:** `suggest_lemma_candidates` improved (prompt, top_k, filter); `curriculum_ordering(problems, by_difficulty=...)` stub in `frontier_search.py`.
+
+**Tier 5 — Long-term**
+- `docs/EXPERT_ITERATION.md`: reward model/RL, curriculum, community/benchmarks, more frontier formalizations.
+- `docs/SPECS.md`: regression and frontier formalizations note.
+
+### Artifacts created/updated
+
+- `src/frontier_conjecture/utils/diagnostics.py` — mathlib_built, docker_suggestion.
+- `src/frontier_conjecture/cli/messages.py` — WHAT_IS_RIEMANN_HYPOTHESIS, ERROR_NEXT_STEPS_LEAN, DEMO_PROGRESS, etc.
+- `src/frontier_conjecture/controllers/demo.py` — next_steps, mathlib_built, docker_suggestion, msg-based summaries.
+- `src/frontier_conjecture/controllers/status.py` — GET /api/diagnostics.
+- `src/frontier_conjecture/controllers/landing.py` — error next_steps, “What’s the Riemann Hypothesis?”, status docker hint.
+- `src/frontier_conjecture/services/proof_client.py` — DeepSeekProverClient, GoedelProverClient, get_proof_client_for_model.
+- `src/frontier_conjecture/services/retrieval.py` — _retrieve_via_lean_dojo, integrate when LeanDojo present.
+- `benchmarks/proofnet/manifest.json`, `putnambench/manifest.json`, `proverbench/manifest.json` — placeholder manifests.
+- `src/frontier_conjecture/utils/harness.py` — BENCHMARK_NAMES, get_manifest_path, load_benchmark_manifest.
+- `scripts/export_proof_artifacts.py` — export to JSONL; `docs/EXPERT_ITERATION.md` — data export section.
+- `src/frontier_conjecture/controllers/proof.py` — POST /proof/prove, _get_proof_client(), ProveRequest/ProveResponse.
+- `src/frontier_conjecture/controllers/jobs.py` — POST /jobs, GET /jobs/{id}; in-memory queue.
+- `src/frontier_conjecture/services/artifact_storage.py` — store_proof_attempt, store_benchmark_run, get_artifact_root.
+- `src/frontier_conjecture/main.py` — include jobs, api_v1 routers.
+- `src/frontier_conjecture/controllers/api_v1.py` — /api/v1 with optional API key.
+- `config/app.yaml` — prover.primary/secondary.
+- `src/frontier_conjecture/services/symbolic.py` — run_sympy_check, suggest_counterexample_candidate.
+- `src/frontier_conjecture/services/frontier_search.py` — suggest_lemma_candidates improved, curriculum_ordering stub.
+- `docs/API_FOR_RESEARCHERS.md` — Public API v1, endpoints, API key, OpenAPI.
+- `docs/SPECS.md` — GPU/parallelism, artifact keying, regression/formalizations.
+- `docs/AWS_DEPLOYMENT.md` — GPU and proof workers section.
+- `tests/test_status.py` — test_api_diagnostics.
+- `cursor_chat_recording.md` — this session.

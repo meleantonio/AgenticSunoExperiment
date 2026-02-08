@@ -131,6 +131,12 @@ LANDING_HTML = """<!DOCTYPE html>
       <p>""" + msg.RIEMANN_ONE_LINER + """</p>
     </details>
   </section>
+  <section class="what" aria-label="What is the Riemann Hypothesis?">
+    <details>
+      <summary>What is the Riemann Hypothesis?</summary>
+      <p>""" + msg.WHAT_IS_RIEMANN_HYPOTHESIS.replace("'", "&#39;") + """</p>
+    </details>
+  </section>
   <section class="what" aria-label="Things you can try">
     <details>
       <summary>Things you can try</summary>
@@ -177,6 +183,9 @@ LANDING_HTML = """<!DOCTYPE html>
         const r = await fetch('/api/demo/diagnostics');
         const d = await r.json();
         statusEl.textContent = d.lean_available ? '""" + msg.SYSTEM_READY + """' : '""" + msg.SYSTEM_LEAN_MISSING + """';
+        if (!d.lean_available && d.docker_suggestion) {
+          statusEl.innerHTML = statusEl.textContent + ' <span style="font-size:0.85em;">(' + d.docker_suggestion + ')</span>';
+        }
       } catch (_) {
         statusEl.textContent = '""" + msg.SYSTEM_LEAN_MISSING + """';
       }
@@ -216,10 +225,17 @@ LANDING_HTML = """<!DOCTYPE html>
           showResult(text, false, true);
           loadLastRun();
         } else {
-          showResult(d.summary || 'Something went wrong.', true, false);
+          let errText = d.summary || 'Something went wrong.';
+          if (d.next_steps && d.next_steps.length) {
+            errText += '\\n\\nWhat you can do next:\\n• ' + d.next_steps.join('\\n• ');
+          }
+          if (d.error && d.error !== 'lean_not_available') {
+            errText += '\\n\\nDetails: ' + d.error;
+          }
+          showResult(errText, true, false);
         }
       } catch (e) {
-        showResult('Something went wrong. ' + (e.message || ''), true, false);
+        showResult('Something went wrong. ' + (e.message || '') + '\\n\\n' + '""" + msg.TRY_DOCKER + """', true, false);
       }
       runBtn.disabled = false;
       runMinif2fBtn.disabled = false;

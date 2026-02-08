@@ -7,7 +7,7 @@ from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 
 from frontier_conjecture import __version__
-from frontier_conjecture.controllers import benchmark, demo, proof, status, upload, video_summary
+from frontier_conjecture.controllers import api_v1, benchmark, demo, jobs, proof, status, upload, video_summary
 from frontier_conjecture.controllers.landing import get_landing_html
 
 
@@ -49,6 +49,8 @@ app.include_router(status.router, prefix="/api", tags=["internal"])
 app.include_router(proof.router, prefix="/api", tags=["proof"])
 app.include_router(demo.router, prefix="/api", tags=["demo"])
 app.include_router(benchmark.router, prefix="/api", tags=["benchmark"])
+app.include_router(jobs.router, prefix="/api", tags=["jobs"])
+app.include_router(api_v1.router, prefix="/api", tags=["public-api"])
 app.include_router(upload.router, prefix="/api", tags=["upload"])
 app.include_router(video_summary.router, prefix="/api", tags=["video-summary"])
 

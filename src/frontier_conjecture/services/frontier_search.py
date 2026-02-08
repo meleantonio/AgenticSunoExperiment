@@ -1,7 +1,6 @@
 """Proof search and lemma discovery against frontier conjectures."""
 
 import json
-import os
 from pathlib import Path
 from typing import Any
 
@@ -61,13 +60,41 @@ def suggest_lemma_candidates(
     top_k: int = 5,
 ) -> list[str]:
     """
-    Lemma discovery stub: suggest candidate lemmas (e.g. via prompted model or Lemmanaid-style).
+    Lemma discovery: suggest candidate lemmas (prompted model or Lemmanaid-style).
     Returns list of informal or formal lemma statements to be formalized and verified in Lean.
     """
     if model_client is None:
         return []
-    prompt = f"Given the following formal math goal, suggest {top_k} candidate lemmas that might help prove it. One per line, short.\n\nGoal: {goal[:500]}"
-    response = model_client.complete(prompt, max_tokens=256)
+    prompt = (
+        f"Given the following formal math goal, suggest {top_k} candidate lemmas that might help prove it. "
+        "Give one lemma per line, short and precise (Lean 4 style if possible).\n\nGoal: "
+        f"{goal[:500]}"
+    )
+    response = model_client.complete(prompt, max_tokens=512)
     if not response:
         return []
-    return [line.strip() for line in response.split("\n") if line.strip()][:top_k]
+    lines = [line.strip() for line in response.split("\n") if line.strip()]
+    # Filter out lines that look like commentary (e.g. starting with # or -)
+    candidates = [ln for ln in lines if not ln.startswith("#") and not ln.startswith("-")][:top_k]
+    return candidates
+
+
+def curriculum_ordering(
+    problems: list[dict[str, Any]],
+    *,
+    by_difficulty: bool = False,
+    by_progress: bool = False,
+) -> list[dict[str, Any]]:
+    """
+    Order problems for expert iteration (curriculum). By default returns original order.
+    When by_difficulty or by_progress is True, can prioritize easier or higher-progress items
+    (stub: not yet implemented; returns copy of list).
+    """
+    result = list(problems)
+    if by_difficulty:
+        # Placeholder: sort by problem id length (shorter = often simpler) or leave as-is
+        result.sort(key=lambda p: (len(str(p.get("id", ""))), str(p.get("id", ""))))
+    if by_progress:
+        # Placeholder: would use artifact data to rank by "closeness" to proof
+        pass
+    return result

@@ -6,11 +6,27 @@ from typing import Any
 
 from frontier_conjecture.services.verification import run_lake_build
 
+# Benchmark names aligned with SPECS (miniF2F, ProofNet, PutnamBench, ProverBench, frontier).
+BENCHMARK_NAMES = ("miniF2F", "proofnet", "putnambench", "proverbench", "frontier")
+
 
 def load_manifest(manifest_path: str | Path) -> dict[str, Any]:
     """Load a benchmark manifest JSON."""
     with open(manifest_path, encoding="utf-8") as f:
         return json.load(f)
+
+
+def get_manifest_path(benchmarks_dir: str | Path, benchmark_name: str) -> Path:
+    """Return path to manifest.json for a given benchmark name."""
+    return Path(benchmarks_dir) / benchmark_name.lower() / "manifest.json"
+
+
+def load_benchmark_manifest(benchmarks_dir: str | Path, benchmark_name: str) -> dict[str, Any] | None:
+    """Load manifest for a benchmark by name; returns None if not found."""
+    path = get_manifest_path(benchmarks_dir, benchmark_name)
+    if not path.exists():
+        return None
+    return load_manifest(path)
 
 
 def run_verification_harness(

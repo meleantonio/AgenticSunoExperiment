@@ -1,0 +1,6 @@
+{
+  "benchmark": "proofnet",
+  "description": "ProofNet: formalized theorem proving benchmark. Add lean_module/lean_theorem entries when problems are formalized in the project.",
+  "version": "0.1.0",
+  "problems": []
+}

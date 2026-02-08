@@ -1,0 +1,6 @@
+{
+  "benchmark": "putnambench",
+  "description": "PutnamBench: 658 problems. Add lean_module/lean_theorem entries when formalized for Pass@k and regression.",
+  "version": "0.1.0",
+  "problems": []
+}

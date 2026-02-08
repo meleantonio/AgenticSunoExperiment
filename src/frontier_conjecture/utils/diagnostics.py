@@ -1,4 +1,4 @@
-"""Diagnostics: check if Lean (lake) is available on PATH."""
+"""Diagnostics: check if Lean (lake) is available on PATH and Mathlib built."""
 
 import os
 import subprocess
@@ -18,9 +18,11 @@ def _lean_env() -> dict[str, str]:
 def check_lean_available(lean_workdir: str | Path | None = None) -> dict[str, Any]:
     """
     Check if lake/lean are on PATH (quick check; does not run full build).
+    Optionally checks for Mathlib build (presence of .lake in lean dir).
 
     Returns:
-        Dict with lean_available (bool), message (str) for user display.
+        Dict with lean_available (bool), mathlib_built (bool|None), message (str),
+        docker_suggestion (str) when Lean is missing.
     """
     env = _lean_env()
     try:
@@ -34,8 +36,25 @@ def check_lean_available(lean_workdir: str | Path | None = None) -> dict[str, An
         lean_available = r.returncode == 0
     except (FileNotFoundError, subprocess.TimeoutExpired):
         lean_available = False
-    message = "ok" if lean_available else "Lean not found (install elan or use Docker)"
+
+    mathlib_built: bool | None = None
+    if lean_available and lean_workdir:
+        workdir = Path(lean_workdir)
+        if (workdir / ".lake").exists():
+            mathlib_built = True
+        elif (workdir / "lake-manifest.json").exists():
+            mathlib_built = False  # project exists but build may not have run
+
+    if lean_available:
+        message = "ok"
+        docker_suggestion = ""
+    else:
+        message = "Lean not found (install elan or use Docker for full experience)."
+        docker_suggestion = "docker compose run app frontier demo"
+
     return {
         "lean_available": lean_available,
+        "mathlib_built": mathlib_built,
         "message": message,
+        "docker_suggestion": docker_suggestion,
     }

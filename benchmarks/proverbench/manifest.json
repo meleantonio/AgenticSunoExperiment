@@ -1,0 +1,6 @@
+{
+  "benchmark": "proverbench",
+  "description": "ProverBench (DeepSeek): 325 formalized problems. Add entries when integrated for evaluation.",
+  "version": "0.1.0",
+  "problems": []
+}

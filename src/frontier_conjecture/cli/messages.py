@@ -21,6 +21,15 @@ WHAT_IS_THIS = (
     "examples that we can already prove."
 )
 RIEMANN_ONE_LINER = "The Riemann Hypothesis says all special zeros of the zeta function lie on one line. It's still unproven!"
+
+# What's the Riemann Hypothesis? (for in-app explainer / about)
+WHAT_IS_RIEMANN_HYPOTHESIS = (
+    "The Riemann Hypothesis is one of the most famous open problems in mathematics. "
+    "It states that all non-trivial zeros of the Riemann zeta function ζ(s) have real part 1/2. "
+    "It was proposed by Bernhard Riemann in 1859 and remains unproven; a proof is worth a million dollars (Clay Millennium Prize). "
+    "In this app we start with small facts (like ζ(0) = -1/2) that we can already prove in Lean, and run proof search against the full conjecture."
+)
+
 EXPLAIN_RIEMANN_TOY = "ζ(0) = -1/2: The Riemann zeta function at zero equals -1/2. This is a known fact we verified in Lean."
 EXPLAIN_RH_IMPLIES_TRIVIAL = "If the Riemann Hypothesis is true, then 0 = 0. A tiny check that the system can chain proofs."
 
@@ -31,6 +40,9 @@ WE_VERIFIED = "We verified {n} theorem(s)!"
 SOMETHING_WENT_WRONG = "Something went wrong"
 SHOW_DETAILS = "Show details"
 TRY_DOCKER = "Try running in Docker: docker compose run app frontier demo"
+CHECK_LOGS = "Check the logs for details."
+ERROR_NEXT_STEPS_LEAN = "Run in Docker for full verification: docker compose run app frontier demo. Or install Lean (see docs/SETUP_LEAN.md)."
+DEMO_PROGRESS = "Running… Problem {current}/{total}"
 
 # Phase E: miniF2F, last run, export
 MINIF2F_START = "Running miniF2F subset (lake build)..."

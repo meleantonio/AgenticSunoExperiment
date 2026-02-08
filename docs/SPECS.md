@@ -68,6 +68,8 @@
 ### 3.1 Compute
 
 - **GPU:** At least one strong GPU (e.g. A100 40GB or equivalent) for DeepSeek-Prover-V2 7B locally; 671B or large APIs if using hosted.
+  - **Minimal for local prover:** 1x GPU with ≥24GB VRAM (e.g. RTX 3090/4090, A10) for 7B-scale models; A100 40GB+ recommended for stability and batch.
+  - **Parallelism:** Proof attempts can be parallelized across problems or Pass@k samples via the job queue (`POST /api/jobs`, poll `GET /api/jobs/{id}`); run multiple workers or batch requests for throughput.
 - **CPU/RAM:** Adequate for Lean 4 compilation and parallel proof attempts (Mathlib builds are heavy).
 - **Orchestration:** Docker for Lean 4 + Mathlib + Python app; optional Kubernetes or Slurm for large-scale proof search.
 
@@ -81,7 +83,7 @@
 
 - **Mathlib:** Pinned version; periodic upgrades with regression tests.
 - **Project library:** Our formalizations of frontier conjectures and supporting lemmas (Lean 4 project).
-- **Artifacts:** Store proof scripts, failed attempts, and benchmarks in versioned storage (e.g. S3 + manifest, or DVC).
+- **Artifacts:** Store proof scripts, failed attempts, and benchmarks in versioned storage. Use `ARTIFACT_DIR` (default: `artifacts/`); key by `run_id` and optional `config_version` (see `frontier_conjecture.services.artifact_storage`). Optional: S3 or DVC for remote, reproducible runs.
 
 ### 3.4 Security & cost
 
@@ -111,8 +113,9 @@
 
 ### 4.3 Regression & stability
 
-- **Regression suite:** All previously solved miniF2F / ProofNet / in-house problems must still pass after library or model changes.
+- **Regression suite:** All previously solved miniF2F / ProofNet / in-house problems must still pass after library or model changes. See `benchmarks/regression_suite.json` and harness `BENCHMARK_NAMES`.
 - **CI:** On every PR: build Lean project, run proof harness on a fixed subset, run Python tests (pytest).
+- **More frontier formalizations:** Add new conjectures and supporting lemmas in `lean/frontier/`; keep Mathlib upgrades and regression suite in CI.
 
 ### 4.4 Reproducibility
 

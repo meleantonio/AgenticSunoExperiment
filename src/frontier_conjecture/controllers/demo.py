@@ -42,14 +42,17 @@ class DemoRunResponse(BaseModel):
     results: list[DemoResultItem]
     summary: str
     error: str | None = None
+    next_steps: list[str] | None = None  # When error: what the user can do (e.g. try Docker)
 
 
 class DiagnosticsResponse(BaseModel):
     """Diagnostics for UI (Lean available, message)."""
 
     lean_available: bool
+    mathlib_built: bool | None = None
     message: str
     system_status: str  # "ready" | "limited"
+    docker_suggestion: str = ""  # When Lean missing: e.g. "docker compose run app frontier demo"
 
 
 class LastRunResponse(BaseModel):
@@ -79,8 +82,12 @@ def post_demo_run() -> DemoRunResponse:
         return DemoRunResponse(
             done=False,
             results=[],
-            summary="Lean is not available. Run in Docker or install elan (see docs/SETUP_LEAN.md).",
+            summary=msg.SOMETHING_WENT_WRONG + " Lean is not available.",
             error="lean_not_available",
+            next_steps=[
+                msg.TRY_DOCKER,
+                "Or install Lean: see docs/SETUP_LEAN.md",
+            ],
         )
     try:
         raw = run_demo(lean_workdir=LEAN_WORKDIR, timeout_seconds=90)
@@ -96,7 +103,7 @@ def post_demo_run() -> DemoRunResponse:
         ]
         n = sum(1 for r in results if r.verified)
         if n:
-            summary = f"We verified {n} theorem(s)! 1) ζ(0) = -1/2  2) If the Riemann Hypothesis is true, then 0=0 (a trivial check)."
+            summary = msg.WE_VERIFIED.format(n=n) + " 1) ζ(0) = -1/2  2) If the Riemann Hypothesis is true, then 0=0 (a trivial check)."
         else:
             summary = "No theorems were verified this run. Check that Lean and Mathlib are built (e.g. cd lean && lake build)."
         resp = DemoRunResponse(done=True, results=results, summary=summary)
@@ -113,8 +120,9 @@ def post_demo_run() -> DemoRunResponse:
         return DemoRunResponse(
             done=False,
             results=[],
-            summary="Something went wrong.",
+            summary=msg.SOMETHING_WENT_WRONG,
             error=str(e),
+            next_steps=[msg.TRY_DOCKER, msg.CHECK_LOGS],
         )
 
 
@@ -124,6 +132,8 @@ def get_demo_diagnostics() -> DiagnosticsResponse:
     diag = check_lean_available(LEAN_WORKDIR)
     return DiagnosticsResponse(
         lean_available=diag["lean_available"],
+        mathlib_built=diag.get("mathlib_built"),
         message=diag["message"],
         system_status="ready" if diag["lean_available"] else "limited",
+        docker_suggestion=diag.get("docker_suggestion", ""),
     )

@@ -5,6 +5,7 @@ Minimal stub and placeholder for frontier mathematical conjectures.
 Every proposed proof or lemma must type-check here; no result is trusted without formal verification.
 -/
 
+import frontier.Arrow
 import frontier.Collatz
 import frontier.Goldbach
 import frontier.PvsNP
